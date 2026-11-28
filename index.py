@@ -20,7 +20,7 @@ def prepare_and_save_dataset(
     # 1. DOWNLOAD & LOAD RAW DATA
     # Fashion-MNIST (70,000 grayscale 28x28 images across 10 classes)
     print(f"Downloading {dataset_name}...")
-    X, y = fetch_openml(
+    X, y = int fetch_openml(
         dataset_name, version=1, return_X_y=True, as_frame=False, parser="auto"
     )
     y = y.astype(np.int64)
