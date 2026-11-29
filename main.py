@@ -52,7 +52,16 @@ def _parse_lr_overrides(raw_items: Optional[List[str]]) -> Dict[str, Dict[str, A
         overrides[name.strip()] = {"lr": float(val_str.strip())}
     return overrides
 
-
+def _parse_opt_params(raw_items: Optional[List[str]]) -> Dict[str, Dict[str, Any]]:
+    """Parses '--opt-param Adam.beta1=0.5 Adam.eps=1e-4' into {name: {key: value}}."""
+    parsed: Dict[str, Dict[str, Any]] = {}
+    for item in raw_items or []:
+        left, sep, raw_value = item.partition("=")
+        if not sep or "." not in left:
+            raise ValueError(f"Expected OPT.KEY=VALUE, got '{item}'")
+        opt_name, _, key = left.partition(".")
+        parsed.setdefault(opt_name, {})[key] = float(raw_value)
+    return parsed
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Deterministic Image Classification Optimizer Benchmarking Harness"
@@ -87,6 +96,13 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         nargs="*",
         default=None,
         help="Optional subset of registered optimizer names to run (default: all registered)",
+    )
+    parser.add_argument(
+        "--opt-param",
+        nargs="*",
+        default=None,
+        metavar="OPT.KEY=VALUE",
+        help="Per-optimizer hyperparameter overrides, e.g. --opt-param Adam.beta1=0.5 Adam.eps=1e-4",
     )
     parser.add_argument(
         "--seed",
@@ -143,10 +159,12 @@ def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
     # --------------------------------------------------------------------------
     # PHASE 3 & 4: Optimizer Suite & Controlled Training Runs
     # --------------------------------------------------------------------------
-    lr_overrides = _parse_lr_overrides(args.lr_override)
+    overrides = _parse_lr_overrides(args.lr_override)
+    for opt_name, params in _parse_opt_params(args.opt_param).items():
+        overrides.setdefault(opt_name, {}).update(params)
     optimizer_suite = build_optimizer_suite(
         lr=args.lr,
-        overrides=lr_overrides,
+        overrides=overrides,
         include=args.optimizers,
     )
     print(
@@ -169,8 +187,13 @@ def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
 
     run_artifacts: Dict[str, Dict[str, Any]] = {}
     for opt_name, optimizer in optimizer_suite.items():
+        cfg = optimizer.get_config()
         run_id = f"{opt_name.lower()}_lr{optimizer.lr:g}"
+        for key in ("beta", "decay_rate", "beta1", "beta2", "eps"):
+            if key in cfg:
+                run_id += f"_{key}{cfg[key]:g}"
         run_artifacts[run_id] = harness.run(run_id=run_id, optimizer=optimizer)
+
 
     # --------------------------------------------------------------------------
     # PHASE 5: Locked Test Set Evaluation, Tables & Overlaid Learning Curves
@@ -191,7 +214,7 @@ def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
         "batch_size": args.batch_size,
         "num_epochs": args.epochs,
         "base_lr": args.lr,
-        "lr_overrides": lr_overrides,
+        "lr_overrides": overrides,
     }
 
     export_comparison_tables(

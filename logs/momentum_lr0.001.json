@@ -1,0 +1,36 @@
+{
+  "run_id": "momentum_lr0.001",
+  "optimizer": "Momentum",
+  "hyperparameters": {
+    "optimizer_name": "Momentum",
+    "lr": 0.001,
+    "beta": 0.9
+  },
+  "metadata": {
+    "seed": 42,
+    "batch_size": 64,
+    "num_epochs": 1,
+    "initial_weight_l2_norm": 27.893246,
+    "best_checkpoint": "C:\\Users\\ASUS\\OneDrive\\Desktop\\ImageclassifierComputationalIntelligence2026-main\\ImageClassifierComputationalIntelligence2026-main\\checkpoints\\trained\\momentum_lr0.001_best.npz",
+    "final_checkpoint": "C:\\Users\\ASUS\\OneDrive\\Desktop\\ImageclassifierComputationalIntelligence2026-main\\ImageClassifierComputationalIntelligence2026-main\\checkpoints\\trained\\momentum_lr0.001_final.npz"
+  },
+  "best_val_epoch": 1,
+  "best_val_acc": 0.84,
+  "best_val_loss": 0.462142,
+  "total_time_sec": 9.2894,
+  "history": [
+    {
+      "run_id": "momentum_lr0.001",
+      "optimizer": "Momentum",
+      "lr": 0.001,
+      "epoch": 1,
+      "train_loss": 0.655325,
+      "train_acc": 0.773392,
+      "val_loss": 0.462142,
+      "val_acc": 0.84,
+      "grad_norm": 2.075071,
+      "epoch_time_sec": 9.2894,
+      "cumulative_time_sec": 9.2894
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "adam_lr0.001",
+  "optimizer": "Adam",
+  "hyperparameters": {
+    "optimizer_name": "Adam",
+    "lr": 0.001,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-08
+  },
+  "metadata": {
+    "seed": 42,
+    "batch_size": 64,
+    "num_epochs": 1,
+    "initial_weight_l2_norm": 27.893246,
+    "best_checkpoint": "C:\\Users\\ASUS\\OneDrive\\Desktop\\ImageclassifierComputationalIntelligence2026-main\\ImageClassifierComputationalIntelligence2026-main\\checkpoints\\trained\\adam_lr0.001_best.npz",
+    "final_checkpoint": "C:\\Users\\ASUS\\OneDrive\\Desktop\\ImageclassifierComputationalIntelligence2026-main\\ImageClassifierComputationalIntelligence2026-main\\checkpoints\\trained\\adam_lr0.001_final.npz"
+  },
+  "best_val_epoch": 1,
+  "best_val_acc": 0.871556,
+  "best_val_loss": 0.349257,
+  "total_time_sec": 8.1722,
+  "history": [
+    {
+      "run_id": "adam_lr0.001",
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "epoch": 1,
+      "train_loss": 0.439176,
+      "train_acc": 0.841608,
+      "val_loss": 0.349257,
+      "val_acc": 0.871556,
+      "grad_norm": 1.906385,
+      "epoch_time_sec": 8.1722,
+      "cumulative_time_sec": 8.1722
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+run_id,optimizer,lr,epoch,train_loss,train_acc,val_loss,val_acc,grad_norm,epoch_time_sec,cumulative_time_sec
+adam_lr0.001,Adam,0.001,1,0.439176,0.841608,0.349257,0.871556,1.906385,8.1722,8.1722
