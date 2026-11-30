@@ -1,0 +1,2 @@
+rank,run_id,optimizer,lr,hyperparameters,final_train_loss,final_train_acc,final_val_loss,final_val_acc,best_val_acc,best_val_epoch,test_loss,test_acc,best_ckpt_test_loss,best_ckpt_test_acc,generalization_gap,epochs_to_85pct_val,mean_epoch_time_sec,total_time_sec
+1,adam_lr0.001_beta10.9_beta20.9_eps1e-08,Adam,0.001,"{""beta1"": 0.9, ""beta2"": 0.9, ""eps"": 1e-08}",0.136371,0.956549,0.635074,0.890111,0.893444,17,0.699058,0.8872,0.641223,0.8813,0.069349,1,6.6849,133.6983

@@ -1,0 +1,37 @@
+{
+  "run_id": "rmsprop_lr0.001",
+  "optimizer": "RMSprop",
+  "hyperparameters": {
+    "optimizer_name": "RMSprop",
+    "lr": 0.001,
+    "decay_rate": 0.9,
+    "eps": 1e-08
+  },
+  "metadata": {
+    "seed": 42,
+    "batch_size": 64,
+    "num_epochs": 1,
+    "initial_weight_l2_norm": 27.893246,
+    "best_checkpoint": "C:\\Users\\ASUS\\OneDrive\\Desktop\\ImageclassifierComputationalIntelligence2026-main\\ImageClassifierComputationalIntelligence2026-main\\checkpoints\\trained\\rmsprop_lr0.001_best.npz",
+    "final_checkpoint": "C:\\Users\\ASUS\\OneDrive\\Desktop\\ImageclassifierComputationalIntelligence2026-main\\ImageClassifierComputationalIntelligence2026-main\\checkpoints\\trained\\rmsprop_lr0.001_final.npz"
+  },
+  "best_val_epoch": 1,
+  "best_val_acc": 0.850444,
+  "best_val_loss": 0.412256,
+  "total_time_sec": 9.8082,
+  "history": [
+    {
+      "run_id": "rmsprop_lr0.001",
+      "optimizer": "RMSprop",
+      "lr": 0.001,
+      "epoch": 1,
+      "train_loss": 0.453053,
+      "train_acc": 0.835118,
+      "val_loss": 0.412256,
+      "val_acc": 0.850444,
+      "grad_norm": 1.902572,
+      "epoch_time_sec": 9.8082,
+      "cumulative_time_sec": 9.8082
+    }
+  ]
+}

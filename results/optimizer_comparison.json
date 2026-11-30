@@ -1,0 +1,46 @@
+{
+  "experiment_metadata": {
+    "dataset": "Fashion-MNIST",
+    "train_samples": 51000,
+    "val_samples": 9000,
+    "test_samples": 10000,
+    "architecture": [
+      784,
+      256,
+      128,
+      10
+    ],
+    "seed": 42,
+    "batch_size": 64,
+    "num_epochs": 20,
+    "base_lr": 0.001,
+    "lr_overrides": {
+      "Adam": {
+        "eps": 0.0001
+      }
+    }
+  },
+  "leaderboard": [
+    {
+      "rank": 1,
+      "run_id": "adam_lr0.001_beta10.9_beta20.999_eps0.0001",
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "hyperparameters": "{\"beta1\": 0.9, \"beta2\": 0.999, \"eps\": 0.0001}",
+      "final_train_loss": 0.079391,
+      "final_train_acc": 0.970451,
+      "final_val_loss": 0.48878,
+      "final_val_acc": 0.893889,
+      "best_val_acc": 0.900889,
+      "best_val_epoch": 17,
+      "test_loss": 0.551905,
+      "test_acc": 0.8854,
+      "best_ckpt_test_loss": 0.521344,
+      "best_ckpt_test_acc": 0.8865,
+      "generalization_gap": 0.085051,
+      "epochs_to_85pct_val": 1,
+      "mean_epoch_time_sec": 5.2355,
+      "total_time_sec": 104.7097
+    }
+  ]
+}
