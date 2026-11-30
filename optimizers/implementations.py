@@ -160,6 +160,8 @@ class RMSpropStrategy(BaseOptimizer):
         super().__init__(name=name, lr=lr)
         if not (0.0 <= decay_rate < 1.0):
             raise ValueError(f"RMSprop decay_rate must be in [0, 1), got {decay_rate}")
+        if eps <= 0 or np.isnan(eps) or np.isinf(eps):
+            raise ValueError(f"RMSprop eps must be finite and positive, got {eps}")
         self.decay_rate = float(decay_rate)
         self.eps = float(eps)
         self.sq_grads: Dict[str, np.ndarray] = {}
